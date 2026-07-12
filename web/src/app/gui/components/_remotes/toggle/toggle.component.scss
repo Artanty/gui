@@ -35,7 +35,6 @@
 }
 
 input[type="checkbox"].switch_1 {
-	font-size: 30px;
 	-webkit-appearance: none;
 	-moz-appearance: none;
 	appearance: none;
@@ -52,6 +51,7 @@ input[type="checkbox"].switch_1 {
 	-webkit-transition: all .2s ease-in-out;
 	transition: all .2s ease-in-out;
 	margin-left: 0;
+	margin: 0;
 
 	&:hover {
 		color: white;
@@ -66,7 +66,7 @@ input[type="checkbox"].switch_1:checked {
 
 input[type="checkbox"].switch_1:after {
 	position: absolute;
-	top: -1px;
+	top: -2px;
 	content: "";
 	width: 1.4em;
 	height: 1.4em;
@@ -88,6 +88,7 @@ input[type="checkbox"].switch_1:checked:after {
 
 .switch_box.box_1 {
 	position: relative;
+	max-height: 43px;
 }
 
 /* Switch 1 Specific Style End */

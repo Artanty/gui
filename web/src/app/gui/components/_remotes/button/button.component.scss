@@ -7,7 +7,7 @@
 	// margin-top: 8px;
 	padding: 8px;
 	border-radius: 2rem;
-	display: block;
+	// display: block;
 	width: 100%;
 	background-color: transparent;
 	border: 2px solid #d4d4d4;
@@ -29,7 +29,7 @@
 	// margin-top: 24px;
 	padding: .75rem;
 	border-radius: 2rem;
-	display: block;
+	// display: block;
 	width: 100%;
 	background-color: rgba(17, 97, 237, .75);
 	border: none;
@@ -52,4 +52,21 @@ button:disabled {
 		font-size: 25px;
 		line-height: 0.8;
 	}
+}
+
+button {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/**
+ * hardcode style overrdes
+ * */
+button>i.mu[class~="mu-play"] {
+	margin-left: 3px;
+}
+
+button>i.mu[class~="mu-i-cross"] {
+	margin-top: 1px;
 }

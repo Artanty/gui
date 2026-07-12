@@ -57,13 +57,13 @@ a.button:active {
 /* Dropdown list */
 .dropdown ul {
     position: absolute;
-    margin: 4px 0 0 0;
+    // margin: 4px 0 0 0;
     // padding: 20px 0;
     padding-left: 0;
     // width: var(--dropdown-width);
     // left: 50%;
-    right: 8px;
-    margin-left: calc((var(--dropdown-width) / 2) * -1);
+    top: 4px;
+    // margin-left: calc((var(--dropdown-width) / 2) * -1);
     box-sizing: border-box;
     z-index: 3;
 
@@ -81,6 +81,7 @@ a.button:active {
 .dropdown ul li {
     padding: 0;
     margin: 0;
+    text-wrap-mode: nowrap;
 }
 
 .dropdown ul li a:link,

@@ -39,7 +39,7 @@ export class SelectComponent implements OnInit {
   @Input() disabled: boolean = false;
   @Input() showEmptyOption: boolean = false;
   @Input() emptyOptionText: string = '-- Select --';
-  @Input() emptyOptionDisabled: boolean = false;
+  @Input() emptyOptionDisabled: boolean = true;
   @Input() compareWith: (a: any, b: any) => boolean = (a, b) => a === b;
 
   @Output() valueChange = new EventEmitter<string | number | null>();

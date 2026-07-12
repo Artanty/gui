@@ -10,10 +10,10 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './input.component.scss'
 })
 export class InputComponent implements OnInit {
-  @Input() type: string = 'text';
+  
   @Input() label: string = '';
   @Input() name: string = 'input';
- 
+  @Input() type: string = 'text'; // todo remove?
   @Input() set id(externalValue: string | number | undefined) {
     this.inputId = externalValue || String(Math.random())
   };

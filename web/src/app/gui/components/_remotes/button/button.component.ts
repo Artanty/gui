@@ -18,6 +18,8 @@ export class ButtonComponent implements OnInit {
   @Input() type: string = 'button'
 
   @Input() icon: string = '';
+
+  @Input() color: string = ''
   
   @Input() routerLink: string = ''
 

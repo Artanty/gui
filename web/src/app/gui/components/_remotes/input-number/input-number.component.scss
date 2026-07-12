@@ -1,0 +1,103 @@
+.input-group {
+
+	font-family: 'Montserrat', sans-serif;
+	font-size: 16px;
+	line-height: 1.25;
+	letter-spacing: 1px;
+	box-sizing: border-box;
+	transition: .25s all ease;
+}
+
+.label {
+	display: block;
+	margin-top: 12px;
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 400;
+	font-style: normal;
+	margin-bottom: 8px;
+}
+
+.label {
+	color: rgba(255, 255, 255, 0.5);
+	text-transform: uppercase;
+	font-size: .75rem;
+	margin-bottom: 8px;
+}
+
+.progress-bar {
+	width: calc(100% - 34px);
+	height: 2px;
+	// background: rgba(26, 41, 66, 0.5);
+	background: rgb(26 41 66 / 19%);
+	border-radius: 2px;
+	overflow: hidden;
+	position: absolute;
+	bottom: 6px;
+	left: 17px;
+
+	.progress-fill {
+		height: 100%;
+		// background: linear-gradient(90deg, #00d4ff, #00ffaa);
+		background: #fff;
+		transition: width 0.3s ease;
+		box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+	}
+}
+
+.input-group {
+	position: relative;
+
+	& .input-row {
+		position: relative;
+
+		& input {
+			color: white;
+			font-size: 1.15rem;
+			// width: 100%;
+			width: -webkit-fill-available;
+			max-width: 100%;
+			// padding: .5rem 1rem;
+			// padding-left: 42px;
+			padding: 8px 16px 8px 42px;
+			border: 2px solid transparent;
+			outline: none;
+			border-radius: 1.5rem;
+			background-color: rgba(255, 255, 255, 0.25);
+			letter-spacing: 1px;
+			font-family: "Montserrat", sans-serif;
+			font-optical-sizing: auto;
+			font-weight: 400;
+			font-style: normal;
+
+			// Hide spinner arrows
+			&::-webkit-outer-spin-button,
+			&::-webkit-inner-spin-button {
+				-webkit-appearance: none;
+				margin: 0;
+			}
+
+			&[type=number] {
+				-moz-appearance: textfield;
+			}
+		}
+
+		& .control-btn {
+			display: block;
+			position: absolute;
+			top: 0;
+			height: 43px;
+			width: 45px;
+			//
+			background: transparent;
+			color: #fff;
+			border: none;
+			cursor: pointer;
+
+			&.increment {
+				right: 0;
+			}
+		}
+	}
+
+}

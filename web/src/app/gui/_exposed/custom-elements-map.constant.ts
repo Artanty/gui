@@ -4,6 +4,7 @@ export const ElementsMap = {
   INPUT__TEXT: 'gui-input',
   INPUT__PASSWORD: 'gui-input',
   INPUT__COLOR: 'gui-input-color',
+  INPUT__NUMBER: 'gui-input-number',
   BUTTON__SUBMIT: 'gui-button',
   BUTTON__BUTTON: 'gui-button',
   DIV__USER_AVATAR: 'au-user-avatar',

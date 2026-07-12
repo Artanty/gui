@@ -1,18 +1,21 @@
 
  <button *ngIf="routerLink"
- 	[class]="type === 'button' ? 'default' : 'submit'" 
+ 	[style.background]="color"
+ 	[class.default]="type === 'button'"
+ 	[class.submit]="type === 'submit'"
  	[class.icon-only]="icon && !name"
  	[type]="type" 
  	[disabled]="isDisabled"
  	[routerLink]="routerLink"
- 	
 >
 	<ng-container *ngTemplateOutlet="content context: { $implicit: name }"></ng-container>
 <!-- {{ name }} -->
 </button>
 
 <button *ngIf="!routerLink"
- 	[class]="type === 'button' ? 'default' : 'submit'" 
+ 	[style.background]="color"
+ 	[class.default]="type === 'button'"
+ 	[class.submit]="type === 'submit'"
  	[class.icon-only]="icon && !name"
  	[type]="type" 
  	[disabled]="isDisabled"

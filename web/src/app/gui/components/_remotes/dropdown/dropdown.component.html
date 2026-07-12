@@ -6,7 +6,14 @@
     </a>
   </summary>
   
-  <ul *ngIf="isOpen" [style.display]="isOpen ? 'block' : 'none'">
+  <ul 
+    *ngIf="isOpen" 
+    #dropdownMenu
+    class="dropdown-menu"
+    [ngStyle]="dropdownStyles"
+    [class.dropdown-menu-right]="dropdownPosition === 'right'"
+    [class.dropdown-menu-above]="dropdownStyles.bottom !== 'auto'">
+    
     <li *ngFor="let item of resolvedItems">
       <a href="#" (click)="onItemClick(item, $event)">
         <i *ngIf="item.icon" [class]="item.icon"></i>

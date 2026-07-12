@@ -1,0 +1,39 @@
+<div class="input-group">
+   <label [for]="inputId" class="label" *ngIf="label">
+       {{ label }}
+     </label>
+   <div class="input-row">
+      <button 
+      class="control-btn decrement" 
+      (click)="decrement()" 
+      [disabled]="disabled || value <= min"
+      type="button">
+      <span class="arrow">◄</span>
+    </button>
+      <input 
+           type="number" 
+           [id]="inputId"
+           [name]="name" 
+           [value]="value" 
+           [min]="min"
+           [max]="max"
+           [step]="step"
+           [disabled]="disabled"
+           (input)="onInput($event)"
+           (focus)="onFocus()"
+           (blur)="onBlur()"
+         />
+      <button 
+      class="control-btn increment" 
+      (click)="increment()" 
+      [disabled]="disabled || value >= max"
+      type="button">
+      <span class="arrow">►</span>
+    </button>
+   </div>
+
+   <div class="progress-bar">
+    <div class="progress-fill" [style.width.%]="((value - min) / (max - min)) * 100"></div>
+  </div>
+  
+</div>
