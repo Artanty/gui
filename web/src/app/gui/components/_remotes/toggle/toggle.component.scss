@@ -100,8 +100,9 @@ input[type="checkbox"].switch_1:checked:after {
 
 	position: absolute;
 	z-index: 999;
-	top: 13px;
-	left: 73px;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
 
 	/* Make text unselectable */
 	user-select: none;
