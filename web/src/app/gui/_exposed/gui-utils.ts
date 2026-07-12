@@ -22,9 +22,15 @@ export async function waitForWebComponent(tagName: string, timeout = 5000): Prom
 }
 
 export const buildCustomElName = (element: FormHTMLElement): string => {
-  const tag = element.tagName;
-  const typeAttr = element.getAttribute('type');
-  const formElementType = element.type;
-  const type = (formElementType || typeAttr)?.toUpperCase().replace(/-/g, '_');
-  return `${tag}__${type}`;
+  const tagName = element.tagName.toUpperCase();
+  const type = (element.type || element.getAttribute('type'))?.toUpperCase().replace(/-/g, '_') || '';
+  const id = element.getAttribute('id')?.toUpperCase() || '';
+
+  if (id) {
+    return `DIV__${id}`;
+  }
+  if (tagName === 'SELECT') return `SELECT__${type || 'SELECT_ONE'}`;
+  if (tagName === 'BUTTON') return `BUTTON__${type || 'BUTTON'}`;
+  if (tagName === 'DIV') return `DIV__${type}`;
+  return `INPUT__${type || 'TEXT'}`;
 }
