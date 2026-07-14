@@ -1,8 +1,6 @@
-import { Component, Input, Output, EventEmitter, HostListener, Inject, ElementRef, OnInit, AfterViewInit, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { ICON__OPTIONS } from '../../../services/constants';
+import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, Inject, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { catchError, debounceTime, fromEvent, Observable, of, Subscription } from 'rxjs';
-import { dd } from '../../../utilites/dd';
 
 export interface DropdownItem {
   id: string;

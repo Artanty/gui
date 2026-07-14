@@ -1,18 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { inject, Inject, Injector, NgModule, ɵConsole as Console } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
-import { GuiComponent } from './gui.component';
-import { eventBusFilterByProject } from './utilites/eventBusFilterByProject';
+import { Injector, NgModule } from '@angular/core';
 import { createCustomElement } from '@angular/elements';
-import { WrapperComponent } from './components/_remotes/wrapper';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { ButtonComponent } from './components/_remotes/button/button.component';
+import { DropdownComponent } from './components/_remotes/dropdown/dropdown.component';
+import { InputColorComponent } from './components/_remotes/input-color/input-color.component';
+import { InputNumberComponent } from './components/_remotes/input-number/input-number.component';
+import { InputComponent } from './components/_remotes/input/input.component';
 import { SelectComponent } from './components/_remotes/select/select.component';
 import { ToggleComponent } from './components/_remotes/toggle/toggle.component';
-import { InputComponent } from './components/_remotes/input/input.component';
-import { ButtonComponent } from './components/_remotes/button/button.component';
-import { InputColorComponent } from './components/_remotes/input-color/input-color.component';
-import { DropdownComponent } from './components/_remotes/dropdown/dropdown.component';
-import { InputNumberComponent } from './components/_remotes/input-number/input-number.component';
 
 
 @NgModule({
