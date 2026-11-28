@@ -1,0 +1,188 @@
+<!-- ===================== Button ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Button</h2>
+  <div ui-card>
+    <div ui-card-content class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <button ui-button>Default</button>
+        <button ui-button variant="secondary">Secondary</button>
+        <button ui-button variant="destructive">Destructive</button>
+        <button ui-button variant="outline">Outline</button>
+        <button ui-button variant="ghost">Ghost</button>
+        <button ui-button variant="link">Link</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button ui-button size="sm" variant="outline">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="m15 18-6-6 6-6"/></svg>
+          Back
+        </button>
+        <button ui-button size="sm" variant="outline">Size sm</button>
+        <button ui-button variant="outline">Size default</button>
+        <button ui-button size="lg" variant="outline">Size lg</button>
+        <button ui-button size="icon" variant="outline" aria-label="Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button ui-button disabled>Disabled</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Input & Label ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Input</h2>
+  <div ui-card>
+    <div ui-card-content class="grid gap-4">
+      <div class="grid gap-2">
+        <label ui-label for="email">Email</label>
+        <input ui-input id="email" type="email" placeholder="Email" />
+      </div>
+      <div class="grid gap-2">
+        <label ui-label for="error">Input with error</label>
+        <input ui-input id="error" aria-invalid="true" placeholder="Invalid input" />
+      </div>
+      <div class="grid gap-2">
+        <label ui-label for="disabled">Disabled</label>
+        <input ui-input id="disabled" disabled placeholder="Disabled" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Select ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Select</h2>
+  <div ui-card>
+    <div ui-card-content class="grid max-w-sm gap-2">
+      <label ui-label for="theme-select">Theme</label>
+      <select ui-select id="theme-select" [(ngModel)]="selectValue">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="system">System</option>
+      </select>
+      <p class="text-xs text-muted-foreground">
+        Native select — value: <span class="font-medium">{{ selectValue() }}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Switch ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Switch</h2>
+  <div ui-card>
+    <div ui-card-content class="flex items-center gap-6">
+      <label class="flex items-center gap-2">
+        <button ui-switch [(ngModel)]="switchOn" aria-label="Airplane mode"></button>
+        <span class="text-sm">Airplane mode</span>
+      </label>
+      <span ui-badge variant="outline">{{ switchOn() ? 'on' : 'off' }}</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Checkbox ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Checkbox</h2>
+  <div ui-card>
+    <div ui-card-content class="flex flex-col gap-3">
+      <label class="flex items-center gap-2 text-sm font-medium leading-none">
+        <input type="checkbox" ui-checkbox [ngModel]="newsletter" />
+        Marketing email
+      </label>
+      <label class="flex items-center gap-2 text-sm font-medium leading-none">
+        <input type="checkbox" ui-checkbox checked />
+        Terms of service (checked)
+      </label>
+      <label class="flex items-center gap-2 text-sm font-medium leading-none">
+        <input type="checkbox" ui-checkbox [indeterminate]="true" />
+        Select all (indeterminate)
+      </label>
+      <label class="flex items-center gap-2 text-sm font-medium leading-none">
+        <input type="checkbox" ui-checkbox disabled />
+        Disabled
+      </label>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Badge ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Badge</h2>
+  <div ui-card>
+    <div ui-card-content class="flex flex-wrap items-center gap-2">
+      <span ui-badge>Default</span>
+      <span ui-badge variant="secondary">Secondary</span>
+      <span ui-badge variant="destructive">Destructive</span>
+      <span ui-badge variant="outline">Outline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Card ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Card</h2>
+  <div ui-card>
+    <div ui-card-header>
+      <div ui-card-title>Create project</div>
+      <div ui-card-description>Deploy your new project in one-click.</div>
+    </div>
+    <div ui-card-content class="grid gap-4">
+      <div class="grid gap-2">
+        <label ui-label for="name">Name</label>
+        <input ui-input id="name" placeholder="Name of your project" />
+      </div>
+      <div class="grid gap-2">
+        <label ui-label for="framework">Framework</label>
+        <select ui-select id="framework">
+          <option value="angular">Angular</option>
+          <option value="vue">Vue</option>
+          <option value="react">React</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="checkbox" ui-checkbox id="public" checked />
+        <label ui-label for="public" class="!font-normal">Public project</label>
+      </div>
+    </div>
+    <div ui-card-footer class="justify-end gap-2">
+      <button ui-button variant="outline">Cancel</button>
+      <button ui-button>Deploy</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Dropdown Menu ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Dropdown Menu</h2>
+  <div ui-card>
+    <div ui-card-content class="flex flex-col items-start gap-4">
+      <div ui-dropdown>
+        <button ui-button variant="outline" ngMenuTrigger [menu]="menu">
+          Open menu
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div ngMenu #menu="ngMenu" ui-dropdown-panel (itemSelected)="onMenuAction($event)">
+          <div ui-dropdown-label>My account</div>
+          <button ui-dropdown-item [value]="'billing'">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
+            Billing
+          </button>
+          <button ui-dropdown-item [value]="'settings'">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            Settings
+          </button>
+          <div ui-dropdown-separator></div>
+          <button ui-dropdown-item [value]="'logout'">Log out</button>
+        </div>
+      </div>
+      <p class="text-xs text-muted-foreground">
+        @if (lastMenuAction()) {
+          Last action: <span class="font-medium text-foreground">{{ lastMenuAction() }}</span>
+        } @else {
+          Keyboard navigation works: ↑ ↓ to move, Enter to pick, Esc to close.
+        }
+      </p>
+    </div>
+  </div>
+</section>
