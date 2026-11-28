@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { Observable } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './toggle.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './toggle.component.scss'
 })
 export class ToggleComponent implements OnInit, AfterViewInit {

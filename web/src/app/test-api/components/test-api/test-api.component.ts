@@ -1,14 +1,16 @@
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * Для тестирования аутентификации с помощью кукис
  */
 @Component({
+  standalone: false,
   selector: 'app-test-api',
   // standalone: true,
   // imports: [],
   templateUrl: './test-api.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './test-api.component.scss'
 })
 export class TestApiComponent {

@@ -1,5 +1,5 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, Inject, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, Inject, Input, OnDestroy, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { catchError, debounceTime, fromEvent, Observable, of, Subscription } from 'rxjs';
 
 export interface DropdownItem {
@@ -15,6 +15,7 @@ export interface DropdownItem {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './dropdown.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./dropdown.component.scss']
 })
 export class DropdownComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -131,9 +132,10 @@ export class DropdownComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   @HostListener('document:close-other-dropdowns', ['$event'])
-  onCloseOtherDropdowns(event: CustomEvent) {
+  onCloseOtherDropdowns(event: Event) {
     // If this dropdown is not the source of the event and is open, close it
-    if (event.detail.source !== this.elementRef.nativeElement && this.isOpen) {
+    const detail = (event as CustomEvent<{ source: unknown }>).detail;
+    if (detail?.source !== this.elementRef.nativeElement && this.isOpen) {
       this.isOpen = false;
     }
   }

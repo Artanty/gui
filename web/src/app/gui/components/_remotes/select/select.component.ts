@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 
@@ -18,6 +18,7 @@ export interface SelectOption {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './select.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './select.component.scss'
 })
 export class SelectComponent implements OnInit {

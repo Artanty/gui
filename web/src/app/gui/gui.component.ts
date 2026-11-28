@@ -1,4 +1,4 @@
-import { Component, Inject, InjectionToken, Injector, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, InjectionToken, Injector, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { BehaviorSubject, Observable, Subject, combineLatest, filter, of, take, takeUntil } from 'rxjs';
 import { BusEvent, EVENT_BUS } from 'typlib';
@@ -12,6 +12,7 @@ export const EVENT_BUS_PUSHER = new InjectionToken<
   selector: 'app-gui',
   templateUrl: './gui.component.html',
   styleUrl: './gui.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     {
       provide: EVENT_BUS_LISTENER,

@@ -6,7 +6,9 @@
   },
   "files": [
     "src/main.ts",
-    "src/app/gui/_exposed/index.ts"
+    "src/app/gui/_exposed/index.ts",
+    "src/app/gui/gui.module.ts",
+    "src/app/gui/gui.component.ts"
   ],
   "include": [
     "src/**/*.ts",
@@ -14,5 +16,13 @@
     "../../contracts/*.ts",
     "../../shared/web/src/process-env.d.ts"
   ],
-  "exclude": ["src/**/*.spec.ts"]
+  "exclude": ["src/**/*.spec.ts"],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }
