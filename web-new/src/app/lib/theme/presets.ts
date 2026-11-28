@@ -90,7 +90,7 @@ const DESTRUCTIVE_DARK = 'oklch(0.704 0.191 22.216)';
  * Builds a tinted variant of the neutral palette: surfaces get a faint hue cast,
  * `primary` and `ring` get the brand color, `destructive` stays red.
  */
-function tintedPreset(name: string, label: string, hue: number): ThemePreset {
+export function tintedPreset(name: string, label: string, hue: number): ThemePreset {
   const g = (l: number, c = 0.012) => `oklch(${l} ${c} ${hue})`;
   const chroma = (l: number, c: number) => `oklch(${l} ${c} ${hue})`;
   return {

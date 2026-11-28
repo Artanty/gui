@@ -1,5 +1,5 @@
 import { Injectable, effect, signal } from '@angular/core';
-import { NEUTRAL, PRESETS, TOKEN_NAMES, ThemeMode, ThemePreset, ThemeTokens } from './presets';
+import { NEUTRAL, PRESETS, TOKEN_NAMES, ThemeMode, ThemePreset, ThemeTokens, tintedPreset } from './presets';
 
 const STORAGE_KEY = 'webnew-theme';
 
@@ -78,12 +78,7 @@ export class ThemeService {
   /** Generates a fresh random-hue palette from the tinted-preset builder. */
   randomize(): void {
     const hue = Math.floor(Math.random() * 360);
-    this.applyPreset({
-      name: 'random',
-      label: `Random ${hue}`,
-      swatch: `oklch(0.55 0.19 ${hue})`,
-      ...this.buildRandomHue(hue),
-    });
+    this.applyPreset(tintedPreset('random', `Random ${hue}`, hue));
   }
 
   reset(): void {
@@ -104,18 +99,6 @@ export class ThemeService {
       (withRadius ? `\n  --radius: ${this.radius()}rem;` : '') +
       `\n}`;
     return `${block(t.light, ':root', true)}\n\n${block(t.dark, '.dark')}\n`;
-  }
-
-  private buildRandomHue(hue: number): Pick<ThemePreset, 'light' | 'dark'> {
-    const build = (base: ThemeTokens) => {
-      const out: ThemeTokens = {};
-      for (const [k, v] of Object.entries(base)) {
-        // Re-hue every oklch token, keep destructive red untouched.
-        out[k] = k.startsWith('destructive') ? v : v.replace(/ \d+(\.\d+)?\)$/, ` ${hue})`);
-      }
-      return out;
-    };
-    return { light: build(this.tokens().light), dark: build(this.tokens().dark) };
   }
 
   private persist(): void {

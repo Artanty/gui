@@ -38,6 +38,7 @@ shrunk.
 
 ## incidents/
 - `26-07-14_rxjs-dual-type.md`
+- `26-11-28_randomize-no-op-neutral.md`
 
 ## Cross-project
 Shared rules (DECISIONS workflow, git/commits, feat naming):

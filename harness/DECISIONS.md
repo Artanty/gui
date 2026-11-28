@@ -4,6 +4,21 @@
      session, newest first). Layered knowledge lives in harness/core/,
      harness/features/, harness/incidents/ — see harness/INDEX.md. -->
 
+## Fix Randomize no-op + commit layout changes (2026-11-28)
+
+User: "1. commit changes. 2. i click on 'randomize' and nothing happens".
+
+### Progress (done)
+1. Committed `eae0083` — web-new full-width builder + responsive showcase
+   columns + harness session notes.
+2. Randomize bug → `incidents/26-11-28_randomize-no-op-neutral.md`: the
+   old `buildRandomHue` only re-hued token strings; on the chroma-0
+   NEUTRAL palette that is visually a no-op (proved live: tokens changed
+   to `oklch(0.922 0 206)`, same gray). Fix: `randomize()` now uses
+   `tintedPreset` (exported from presets.ts); deleted `buildRandomHue`.
+   Verified: click yields `oklch(0.75 0.14 315)`. User's theme state
+   restored to NEUTRAL dark after testing. Fix uncommitted.
+
 ## web-new builder: full width + responsive showcase columns (2026-11-28)
 
 User: "make builder full width, also display more 'column' on wide screens".
