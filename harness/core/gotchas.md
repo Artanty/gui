@@ -1,5 +1,10 @@
 # Gotchas
 
+- **Zoneless rendering trap (web/):** since the zone.js removal
+  (2026-11-28) only HTTP-driven state is re-rendered automatically (the
+  global tick interceptor). Component-local async work that is NOT
+  HTTP-driven (timers, sockets, promises) needs explicit signals /
+  `markForCheck`.
 - **webpack.config.js singleton versions are stale:** after the Angular
   22 upgrade (2026-11-28) the shared singletons still declare
   `requiredVersion: '17.0.5'` (`strictVersion: true`). Works today, but

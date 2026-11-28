@@ -33,7 +33,10 @@ Angular 22.3.0 standalone (`app.ts`/`app.config.ts`/`app.routes.ts`),
 ## Demo
 
 `components/showcase` + `components/theme-configurator`, routed via
-`app.routes.ts`.
+`app.routes.ts`. Layout (in `app.html`): full-width builder (no
+max-width container), showcase sections in a responsive grid — 1 col
+default, 2 at `md`, 3 at `xl`, 4 at `2xl`; theme configurator is a fixed
+340px sticky right column (from `lg`).
 
 ## Open
 

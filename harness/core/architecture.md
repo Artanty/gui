@@ -36,6 +36,12 @@ Element config/design can be updated without rebuilding consumers
 - Angular 22.3.0 (upgraded from 17 on 2026-11-28), TS ~6.0.3,
   `@angular-architects/module-federation` ^22 +
   `@angular-builders/custom-webpack`, rxjs ~7.8, typlib ^0.0.6.
+- **Zoneless** (2026-11-28): zone.js removed from polyfills and deps;
+  `platformBrowser().bootstrapModule(AppModule)` +
+  `provideZonelessChangeDetection()` in AppModule. Rendering of
+  HTTP-driven state is restored by the app-wide
+  `zoneless-http-tick.interceptor.ts` (`appRef.tick()` after each
+  response settles).
 - `angular.json`: builder `@angular-builders/custom-webpack:browser`,
   `customWebpackConfig: webpack.config.js`, output `dist/gui`,
   `preserveSymlinks: true`.
