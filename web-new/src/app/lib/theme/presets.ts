@@ -149,3 +149,62 @@ export const PRESETS: ThemePreset[] = [
   tintedPreset('violet', 'Violet', 293),
   tintedPreset('orange', 'Orange', 50),
 ];
+
+/* ---------------------------------------------------------------------------
+ * Typography — font stacks (all loaded via Google Fonts in index.html) and the
+ * Tailwind v4 default text-size steps used to derive a scaled type ramp.
+ * ------------------------------------------------------------------------- */
+
+export interface FontOption {
+  /** Short name shown in the picker / stored in state. */
+  name: string;
+  /** Full CSS font-family stack. */
+  stack: string;
+}
+
+export const FONT_SANS_OPTIONS: FontOption[] = [
+  { name: 'Inter', stack: '"Inter", sans-serif' },
+  { name: 'Roboto', stack: '"Roboto", sans-serif' },
+  { name: 'Open Sans', stack: '"Open Sans", sans-serif' },
+  { name: 'Lato', stack: '"Lato", sans-serif' },
+  { name: 'Montserrat', stack: '"Montserrat", sans-serif' },
+  { name: 'Poppins', stack: '"Poppins", sans-serif' },
+  { name: 'Raleway', stack: '"Raleway", sans-serif' },
+  { name: 'Nunito', stack: '"Nunito", sans-serif' },
+  { name: 'Work Sans', stack: '"Work Sans", sans-serif' },
+  { name: 'DM Sans', stack: '"DM Sans", sans-serif' },
+  { name: 'Manrope', stack: '"Manrope", sans-serif' },
+  { name: 'Rubik', stack: '"Rubik", sans-serif' },
+  { name: 'Karla', stack: '"Karla", sans-serif' },
+  { name: 'Space Grotesk', stack: '"Space Grotesk", sans-serif' },
+  { name: 'Outfit', stack: '"Outfit", sans-serif' },
+  { name: 'Plus Jakarta Sans', stack: '"Plus Jakarta Sans", sans-serif' },
+  { name: 'IBM Plex Sans', stack: '"IBM Plex Sans", sans-serif' },
+  { name: 'Source Sans 3', stack: '"Source Sans 3", sans-serif' },
+  { name: 'Playfair Display', stack: '"Playfair Display", serif' },
+  { name: 'Merriweather', stack: '"Merriweather", serif' },
+];
+
+export const FONT_MONO_OPTIONS: FontOption[] = [
+  { name: 'JetBrains Mono', stack: '"JetBrains Mono", monospace' },
+  { name: 'IBM Plex Mono', stack: '"IBM Plex Mono", monospace' },
+  { name: 'Source Code Pro', stack: '"Source Code Pro", monospace' },
+  { name: 'Space Mono', stack: '"Space Mono", monospace' },
+  { name: 'Roboto Mono', stack: '"Roboto Mono", monospace' },
+];
+
+export function fontStack(options: FontOption[], name: string): string {
+  return options.find((f) => f.name === name)?.stack ?? options[0].stack;
+}
+
+/** Tailwind v4 default text steps: rem size + rem line-height. */
+export const TEXT_STEPS: Record<string, { size: number; lh: number }> = {
+  xs: { size: 0.75, lh: 1 },
+  sm: { size: 0.875, lh: 1.25 },
+  base: { size: 1, lh: 1.5 },
+  lg: { size: 1.125, lh: 1.75 },
+  xl: { size: 1.25, lh: 1.75 },
+  '2xl': { size: 1.5, lh: 2 },
+  '3xl': { size: 1.875, lh: 2.25 },
+  '4xl': { size: 2.25, lh: 2.5 },
+};

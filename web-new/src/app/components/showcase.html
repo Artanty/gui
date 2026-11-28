@@ -186,3 +186,259 @@
     </div>
   </div>
 </section>
+
+<!-- ===================== Tabs ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Tabs</h2>
+  <div ui-card>
+    <div ui-card-content>
+      <div ui-tabs [(active)]="activeTab">
+        <div class="flex gap-1 border-b pb-2">
+          <button ui-tab value="account">Account</button>
+          <button ui-tab value="password">Password</button>
+          <button ui-tab value="settings">Settings</button>
+        </div>
+        <div ui-tab-panel value="account" class="flex flex-col gap-2">
+          <label ui-label for="tab-name">Display name</label>
+          <input ui-input id="tab-name" value="web-new" />
+        </div>
+        <div ui-tab-panel value="password" class="flex flex-col gap-2">
+          <label ui-label for="tab-pass">New password</label>
+          <input ui-input id="tab-pass" type="password" placeholder="••••••••" />
+        </div>
+        <div ui-tab-panel value="settings" class="flex items-center gap-2">
+          <button ui-switch [(ngModel)]="switchOn" aria-label="Public profile"></button>
+          <span class="text-sm">Make profile public</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Accordion ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Accordion</h2>
+  <div ui-card>
+    <div ui-card-content>
+      <div ui-accordion [(open)]="accordionOpen">
+        <div ui-accordion-item value="item-1">
+          <button ui-accordion-trigger>Is it accessible?</button>
+          <div ui-accordion-panel>
+            Yes. Keyboard navigation and ARIA attributes are built into every component.
+          </div>
+        </div>
+        <div ui-accordion-item value="item-2">
+          <button ui-accordion-trigger>Is it styled?</button>
+          <div ui-accordion-panel>
+            Yes. Tailwind classes + CSS-variable tokens, so your theme flows through everything.
+          </div>
+        </div>
+        <div ui-accordion-item value="item-3">
+          <button ui-accordion-trigger>Can I copy the source?</button>
+          <div ui-accordion-panel>
+            Yes. Components live in your repo — edit them like any other file.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Alerts ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Alerts</h2>
+  <div class="grid gap-3">
+    <div ui-alert variant="info">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div ui-alert-title>Heads up</div>
+      <div ui-alert-description>Press <strong>R</strong> anywhere to randomize the theme.</div>
+    </div>
+    <div ui-alert variant="success">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <div ui-alert-title>Deployed</div>
+      <div ui-alert-description>Your build passed all checks.</div>
+    </div>
+    <div ui-alert variant="warning">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div ui-alert-title>Deprecated API</div>
+      <div ui-alert-description>This endpoint will be removed in the next release.</div>
+    </div>
+    <div ui-alert variant="destructive">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+      <div ui-alert-title>Build failed</div>
+      <div ui-alert-description>2 tests broke in the latest commit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Avatars ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Avatar</h2>
+  <div ui-card>
+    <div ui-card-content class="flex items-center gap-3">
+      <span ui-avatar><span ui-avatar-fallback>ZC</span></span>
+      <span ui-avatar class="size-8 text-xs"><span ui-avatar-fallback>AB</span></span>
+      <span ui-avatar class="size-12 text-base"><span ui-avatar-fallback class="bg-primary text-primary-foreground">NG</span></span>
+      <div class="ml-2 text-sm">
+        <div class="font-medium">Design team</div>
+        <div class="text-xs text-muted-foreground">3 members online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Progress & Skeleton ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Progress</h2>
+  <div ui-card>
+    <div ui-card-content class="grid gap-3">
+      <div ui-progress [value]="25"></div>
+      <div ui-progress [value]="60"></div>
+      <div ui-progress [value]="90"></div>
+      <div ui-separator class="my-1"></div>
+      <div class="flex items-center gap-3">
+        <div ui-skeleton class="size-10 rounded-full"></div>
+        <div class="grid flex-1 gap-2">
+          <div ui-skeleton class="h-4 w-full max-w-xs"></div>
+          <div ui-skeleton class="h-4 w-3/5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Slider / Rate / Radio ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Slider · Rate · Radio</h2>
+  <div ui-card>
+    <div ui-card-content class="grid gap-4">
+      <div class="grid gap-2">
+        <div class="flex items-center justify-between">
+          <label ui-label for="volume">Volume</label>
+          <span class="text-xs tabular-nums text-muted-foreground">{{ volume() }}%</span>
+        </div>
+        <input ui-slider id="volume" type="range" min="0" max="100" [(ngModel)]="volume" />
+      </div>
+      <div ui-separator class="my-1"></div>
+      <div class="flex items-center justify-between">
+        <span ui-label>Rating</span>
+        <ui-rate [(value)]="rating"></ui-rate>
+      </div>
+      <div ui-separator class="my-1"></div>
+      <div class="flex flex-col gap-2">
+        <span ui-label>Plan</span>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="radio" ui-radio name="plan" value="free" [(ngModel)]="plan" />
+          Free
+        </label>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="radio" ui-radio name="plan" value="pro" [(ngModel)]="plan" />
+          Pro
+        </label>
+        <label class="flex items-center gap-2 text-sm">
+          <input type="radio" ui-radio name="plan" value="team" [(ngModel)]="plan" />
+          Team
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Table + Pagination ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Table</h2>
+  <div ui-card>
+    <div ui-card-header>
+      <div ui-card-title>Recent invoices</div>
+      <div ui-card-description>Page {{ page() }} of {{ totalPages() }}</div>
+    </div>
+    <div ui-card-content>
+      <table ui-table>
+        <thead ui-table-header>
+          <tr ui-table-row>
+            <th ui-table-head>Invoice</th>
+            <th ui-table-head>Status</th>
+            <th ui-table-head class="text-right">Amount</th>
+          </tr>
+        </thead>
+        <tbody ui-table-body>
+          <tr ui-table-row>
+            <td ui-table-cell class="font-medium">INV-001</td>
+            <td ui-table-cell><span ui-badge variant="secondary">Paid</span></td>
+            <td ui-table-cell class="text-right">$250.00</td>
+          </tr>
+          <tr ui-table-row>
+            <td ui-table-cell class="font-medium">INV-002</td>
+            <td ui-table-cell><span ui-badge>Pending</span></td>
+            <td ui-table-cell class="text-right">$125.00</td>
+          </tr>
+          <tr ui-table-row>
+            <td ui-table-cell class="font-medium">INV-003</td>
+            <td ui-table-cell><span ui-badge variant="destructive">Failed</span></td>
+            <td ui-table-cell class="text-right">$99.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div ui-card-footer>
+      <ui-pagination [totalPages]="totalPages()" [(page)]="page"></ui-pagination>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Steps ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Steps</h2>
+  <div ui-card>
+    <div ui-card-content class="grid gap-4">
+      <ui-steps [steps]="['Cart', 'Delivery', 'Payment']" [(current)]="currentStep"></ui-steps>
+      <div class="flex justify-end gap-2">
+        <button ui-button variant="outline" size="sm" [disabled]="currentStep() === 0" (click)="currentStep.set(currentStep() - 1)">Back</button>
+        <button ui-button size="sm" [disabled]="currentStep() === 2" (click)="currentStep.set(currentStep() + 1)">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Timeline ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Timeline</h2>
+  <div ui-card>
+    <div ui-card-content>
+      <ul ui-timeline>
+        <li ui-timeline-item>
+          <div ui-timeline-title>Order placed</div>
+          <div ui-timeline-time>Today, 09:24</div>
+        </li>
+        <li ui-timeline-item>
+          <div ui-timeline-title>Payment confirmed</div>
+          <div ui-timeline-time>Today, 09:31</div>
+        </li>
+        <li ui-timeline-item>
+          <div ui-timeline-title>Shipped</div>
+          <div ui-timeline-time>Yesterday, 18:02</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Textarea & Tooltip ===================== -->
+<section class="flex flex-col gap-3">
+  <h2 class="text-lg font-semibold tracking-tight">Textarea · Tooltip</h2>
+  <div ui-card>
+    <div ui-card-content class="grid gap-4">
+      <div class="grid gap-2">
+        <label ui-label for="bio">Bio</label>
+        <textarea ui-input id="bio" rows="3" placeholder="Tell us about yourself"></textarea>
+      </div>
+      <div ui-separator class="my-1"></div>
+      <div class="flex items-center gap-3">
+        <button ui-button variant="outline" ui-tooltip="Copies the current preset link">
+          Hover me
+        </button>
+        <span class="text-xs text-muted-foreground">CSS-only tooltip</span>
+      </div>
+    </div>
+  </div>
+</section>

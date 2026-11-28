@@ -4,7 +4,9 @@
       <div ui-card-title>Theme</div>
       <span ui-badge variant="outline" class="font-normal">live preview</span>
     </div>
-    <div ui-card-description>Colors, radius and mode apply to everything on this page.</div>
+    <div ui-card-description>
+      Everything applies to the whole page. Press <kbd class="rounded border bg-muted px-1 py-0.5 text-[10px] font-semibold">R</kbd> to randomize.
+    </div>
   </div>
 
   <div ui-card-content class="flex flex-col gap-5">
@@ -52,19 +54,101 @@
       </div>
     </div>
 
+    <!-- Randomize groups -->
+    <div class="flex flex-col gap-2.5 border-t pt-4">
+      <span class="text-sm font-medium text-muted-foreground">Randomize</span>
+      @for (group of randomGroups; track group.id) {
+        <label class="flex cursor-pointer items-center justify-between gap-2 text-xs">
+          <span class="text-muted-foreground">{{ group.label }}</span>
+          <button
+            ui-switch
+            [ngModel]="theme.enabledGroups()[group.id]"
+            (ngModelChange)="setGroup(group.id, $event)"
+            [attr.aria-label]="'Randomize ' + group.label"
+          ></button>
+        </label>
+      }
+    </div>
+
     <!-- Radius -->
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between border-t pt-4">
       <span class="text-sm font-medium text-muted-foreground">Radius</span>
       <div class="flex items-center gap-3">
         <span class="text-xs tabular-nums text-muted-foreground">{{ theme.radius() }}rem</span>
         <input
           type="range"
+          ui-slider
+          class="w-32"
           min="0"
           max="1.25"
           step="0.025"
           [value]="theme.radius()"
           (input)="onRadius($event)"
-          class="h-1.5 w-32 cursor-pointer appearance-none rounded-full bg-muted accent-primary"
+        />
+      </div>
+    </div>
+
+    <!-- Fonts -->
+    <div class="flex flex-col gap-2.5">
+      <span class="text-sm font-medium text-muted-foreground">Fonts</span>
+      <select
+        ui-select
+        class="h-8"
+        [ngModel]="theme.layout().fontSans"
+        (ngModelChange)="theme.updateLayout({ fontSans: $event })"
+        aria-label="Sans-serif font"
+      >
+        @for (font of theme.fontSansOptions; track font.name) {
+          <option [value]="font.name" [style.font-family]="font.stack">{{ font.name }}</option>
+        }
+      </select>
+      <select
+        ui-select
+        class="h-8"
+        [ngModel]="theme.layout().fontMono"
+        (ngModelChange)="theme.updateLayout({ fontMono: $event })"
+        aria-label="Monospace font"
+      >
+        @for (font of theme.fontMonoOptions; track font.name) {
+          <option [value]="font.name" [style.font-family]="font.stack">{{ font.name }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Spacing -->
+    <div class="flex items-center justify-between">
+      <span class="text-sm font-medium text-muted-foreground">Spacing</span>
+      <div class="flex items-center gap-3">
+        <span class="text-xs tabular-nums text-muted-foreground">{{ theme.layout().spacing }}rem</span>
+        <input
+          type="range"
+          ui-slider
+          class="w-32"
+          min="0.2"
+          max="0.32"
+          step="0.005"
+          [ngModel]="theme.layout().spacing"
+          (ngModelChange)="theme.updateLayout({ spacing: $event })"
+          aria-label="Spacing base"
+        />
+      </div>
+    </div>
+
+    <!-- Text scale -->
+    <div class="flex items-center justify-between">
+      <span class="text-sm font-medium text-muted-foreground">Text sizes</span>
+      <div class="flex items-center gap-3">
+        <span class="text-xs tabular-nums text-muted-foreground">×{{ theme.layout().textScale }}</span>
+        <input
+          type="range"
+          ui-slider
+          class="w-32"
+          min="0.85"
+          max="1.2"
+          step="0.01"
+          [ngModel]="theme.layout().textScale"
+          (ngModelChange)="theme.updateLayout({ textScale: $event })"
+          aria-label="Text size scale"
         />
       </div>
     </div>
@@ -94,7 +178,14 @@
         @if (copyState() === 'ok') {
           Copied ✓
         } @else {
-          Copy CSS variables
+          Copy CSS
+        }
+      </button>
+      <button ui-button variant="outline" size="sm" (click)="copyLink()">
+        @if (linkState() === 'ok') {
+          Link ✓
+        } @else {
+          Copy link
         }
       </button>
       <button ui-button variant="ghost" size="sm" class="ml-auto" (click)="theme.reset()">
@@ -105,7 +196,7 @@
     <!-- Pickers always target the active mode's tokens -->
     <p class="text-xs text-muted-foreground">
       Pickers edit the <strong>{{ theme.mode() }}</strong> tokens — flip the mode to retint the
-      dark palette.
+      dark palette. The current theme is always in the <code class="rounded bg-muted px-1 py-0.5">?preset=</code> URL.
     </p>
   </div>
 </div>
