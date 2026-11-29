@@ -1,110 +1,54 @@
 const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
-const mf = require("@angular-architects/module-federation/webpack");
-const path = require("path");
-const share = mf.share;
-const Dotenv = require('dotenv-webpack');
 
-const sharedMappings = new mf.SharedMappings();
-sharedMappings.register(
-  path.join(__dirname, 'tsconfig.json'),
-  [/* mapped paths to share */]);
-
+/**
+ * MF remote config — the kit exposes `./StyleKit` (tokens + ui-* custom
+ * elements) for consumption by NON-webpack pages too (e.g. the drum /builder
+ * page on :8080): they inject remoteEntry4210.js and call
+ * `container.init({})` with an empty share scope, so every shared dep falls
+ * back to this remote's own bundled copy (that's why everything is eager).
+ */
 module.exports = {
   output: {
-    uniqueName: "gui",
-    publicPath: "http://localhost:4209/", // Use explicit URL instead of 'auto'
-    chunkLoadingGlobal: 'webpackJsonp_gui', // Add unique chunk loading global
-    scriptType: 'text/javascript'
+    uniqueName: "web",
+    publicPath: "http://localhost:4210/", // explicit URL — chunks must resolve from foreign pages
+    chunkLoadingGlobal: "webpackJsonp_web",
+    scriptType: "text/javascript",
   },
   optimization: {
     runtimeChunk: false,
-    chunkIds: 'named' // Better for debugging
-  },
-  resolve: {
-    alias: {
-      '@shared': path.resolve(__dirname, '../../shared/web/src/app/shared/index.ts'),
-      ...sharedMappings.getAliases(),
-    }
+    chunkIds: "named",
   },
   experiments: {
-    outputModule: false
+    outputModule: false,
   },
   devServer: {
     headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
-      'Access-Control-Allow-Headers': 'X-Requested-With, content-type, Authorization',
-      'Access-Control-Allow-Credentials': 'true'
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
+      "Access-Control-Allow-Headers": "X-Requested-With, content-type, Authorization",
+      "Access-Control-Allow-Credentials": "true",
     },
-    allowedHosts: 'all',
-    hot: true
+    allowedHosts: "all",
+    hot: true,
   },
   plugins: [
     new ModuleFederationPlugin({
-      name: "gui",
-      filename: "remoteEntry4209.js",
+      name: "web",
+      filename: "remoteEntry4210.js",
       exposes: {
-        './GuiModule': './src/app/gui/gui.module.ts',
-        './Component': './src/app/gui/gui.component.ts',
-        './Exposed': './src/app/gui/_exposed/index.ts',
+        "./StyleKit": "./src/app/style-kit/index.ts",
       },
-      shared: share({
-        "@angular/core": { 
-          singleton: true, 
-          strictVersion: true, 
-          requiredVersion: '17.0.5', 
-          eager: true 
-        },
-        "@angular/common": { 
-          singleton: true, 
-          strictVersion: true, 
-          requiredVersion: '17.0.5', 
-          eager: true 
-        },
-        "@angular/common/http": { 
-          singleton: true, 
-          strictVersion: true, 
-          requiredVersion: '17.0.5', 
-          eager: true 
-        },
-        "@angular/router": { 
-          singleton: true, 
-          strictVersion: true, 
-          requiredVersion: '17.0.5', 
-          eager: true 
-        },
-        "@angular/compiler": {
-          singleton: true,
-          strictVersion: true,
-          requiredVersion: '17.0.5',
-          eager: true
-        },
-        "@angular/platform-browser": {
-          singleton: true,
-          strictVersion: true,
-          requiredVersion: '17.0.5',
-          eager: true
-        },
-        "rxjs": {
-          singleton: true,
-          strictVersion: true,
-          requiredVersion: '~7.8.0',
-          eager: true
-        },
-        "typlib": { 
-          singleton: true, 
-          strictVersion: false, // Change to false if version mismatches occur
-          requiredVersion: 'auto', 
-          eager: true 
-        },
-        ...sharedMappings.getDescriptors(),
-      })
+      remotes: {},
+      shared: {
+        "@angular/core": { singleton: true, strictVersion: false, eager: true },
+        "@angular/common": { singleton: true, strictVersion: false, eager: true },
+        "@angular/common/http": { singleton: true, strictVersion: false, eager: true },
+        "@angular/compiler": { singleton: true, strictVersion: false, eager: true },
+        "@angular/platform-browser": { singleton: true, strictVersion: false, eager: true },
+        "@angular/elements": { singleton: true, strictVersion: false, eager: true },
+        "rxjs": { singleton: true, strictVersion: false, eager: true },
+        "tslib": { singleton: true, strictVersion: false, eager: true },
+      },
     }),
-    sharedMappings.getPlugin(),
-    new Dotenv({
-      path: './.env',
-      systemvars: true, // Include system environment variables
-      safe: true // Load .env.example to verify all variables are set
-    })
   ],
 };

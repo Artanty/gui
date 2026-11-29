@@ -15,5 +15,6 @@
 - **Custom element tags:** kebab-case `gui-*` (the hyphen is an HTML
   custom-element requirement; the bus derives the owning remote from the
   first segment of the tag).
-- **Tests:** none in web/ (jasmine/karma deps are legacy; `*.spec.ts` are
-  excluded from compilation). web-new has vitest scaffolding (`ng test`).
+- **Tests:** none in web-v1/ (jasmine/karma deps are legacy; `*.spec.ts`
+  are excluded from compilation). web (the kit, ex-web-new) has vitest
+  scaffolding (`ng test`).

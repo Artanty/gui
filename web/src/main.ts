@@ -1,6 +1,3 @@
-declare const __webpack_public_path__: string;
-import('./bootstrap')
-	.catch(err => console.error(err));
-// @ts-ignore
-// import('./app/web-components/dial-gauge.js');
-
+// MF requirement: the bootstrap lives in its own module so the remote
+// container can initialize before the application starts.
+import('./bootstrap');
