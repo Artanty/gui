@@ -1,0 +1,111 @@
+@use "tailwindcss" as *;
+
+/* Vibe is a dark-first mobile music app UI (Spotify-style). No theme
+ * tokens for light mode — the design is dark by identity. */
+
+:root {
+  --background: #111111;
+  --surface: #141414;
+  --surface-2: #151515;
+  --surface-3: #1f1f1f;
+  --surface-4: #252525;
+  --border: #2e2e2e;
+  --text: #f6f6f6;
+  --text-muted: #939393;
+  --text-dim: #7c7c7c;
+  --accent: #1db954;
+  --accent-bright: #1ed760;
+  --info: #007aff;
+}
+
+@theme inline {
+  --font-sans: "Circular", "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-vb-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-info: var(--info);
+}
+
+@layer base {
+  * {
+    @apply border-vb-border;
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-black text-text antialiased;
+  }
+}
+
+@layer components {
+  .vb-range {
+    appearance: none;
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(var(--text) 0%, var(--text) var(--vb-fill, 0%), #4f4f4f var(--vb-fill, 0%), #4f4f4f 100%);
+    cursor: pointer;
+    outline: none;
+  }
+  .vb-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 0;
+    height: 0;
+  }
+  .vb-range::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: none;
+  }
+
+  /* Marquee used by MovingText-style titles. */
+  .vb-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: vb-marquee 8s linear infinite alternate;
+  }
+  @keyframes vb-marquee {
+    0%, 12% { transform: translateX(0); }
+    88%, 100% { transform: translateX(min(0px, calc(-100% + 220px))); }
+  }
+
+  .vb-fade-in {
+    animation: vb-fade-in 0.45s ease both;
+  }
+  @keyframes vb-fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .vb-sheet {
+    animation: vb-sheet-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes vb-sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .vb-screen {
+    animation: vb-screen-in 0.28s ease both;
+  }
+  @keyframes vb-screen-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .vb-scroll-x {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vb-snap {
+    scroll-snap-align: start;
+  }
+}

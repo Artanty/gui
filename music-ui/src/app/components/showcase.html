@@ -1,0 +1,205 @@
+<section>
+  <h2 class="section-title">Playback</h2>
+  <p class="section-desc">Essential components for audio playback and control — all driven by the shared PlayerService.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <mui-audio-player
+      [track]="featured()"
+      [isPlaying]="p.isPlaying()"
+      [position]="p.position()"
+      (playPause)="p.toggle()"
+      (prev)="p.previous()"
+      (next)="p.next()"
+      (seek)="p.seek($event)"
+    />
+    <div class="flex flex-col gap-6">
+      <mui-mini-player
+        [track]="featured()"
+        [isPlaying]="p.isPlaying()"
+        [position]="p.position()"
+        (playPause)="p.toggle()"
+        (prev)="p.previous()"
+        (next)="p.next()"
+        (seek)="p.seek($event)"
+      />
+      <mui-volume-control [(value)]="p.volume" [(muted)]="p.muted" />
+      <mui-stem-player
+        [track]="featured()"
+        [(stems)]="stems"
+        [isPlaying]="p.isPlaying()"
+        [position]="p.position()"
+        (playPause)="p.toggle()"
+        (seek)="p.seek($event)"
+      />
+    </div>
+    <div class="flex justify-center">
+      <mui-song-card-player
+        [track]="cardTrack"
+        [isPlaying]="cardPlaying()"
+        [position]="p.position()"
+        (playPause)="p.togglePlay(cardTrack)"
+      />
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Visualization</h2>
+  <p class="section-desc">Real-time and static views of audio data. Pass a Web Audio AnalyserNode for live input.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <div class="rounded-xl border bg-card p-4 shadow-sm">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-sm font-semibold">Visualizer</h3>
+        <div class="flex gap-1">
+          @for (mode of vizModes; track mode) {
+            <button
+              type="button"
+              class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+              [class.bg-primary]="vizMode() === mode"
+              [class.text-primary-foreground]="vizMode() === mode"
+              [class.text-muted-foreground]="vizMode() !== mode"
+              (click)="vizMode.set(mode)"
+            >
+              {{ mode }}
+            </button>
+          }
+        </div>
+      </div>
+      <mui-visualizer [mode]="vizMode()" [isActive]="p.isPlaying()" [seed]="featured().title" />
+    </div>
+
+    <div class="rounded-xl border bg-card p-4 shadow-sm">
+      <h3 class="mb-3 text-sm font-semibold">Waveform</h3>
+      <mui-waveform
+        seed="T01"
+        [progress]="p.progress()"
+        (seek)="p.seek($event * featured().duration)"
+      />
+      <p class="mt-2 text-[11px] text-muted-foreground">Click the waveform to seek</p>
+    </div>
+
+    <mui-equalizer [(gains)]="eqGains" [(preset)]="eqPreset" (autoEqualize)="onEqAuto()" (savePreset)="onEqSave($event)" />
+
+    <mui-theory-visualizer [key]="'Am'" class="justify-self-start" />
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Collections</h2>
+  <p class="section-desc">Components for organizing music collections.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <mui-playlist
+      [tracks]="tracks"
+      [playingTrackId]="p.current()?.id ?? null"
+      [playing]="p.isPlaying()"
+      [selectedTrackId]="selectedTrackId()"
+      title="Showcase Playlist"
+      (trackPlay)="onTrackPlay($event)"
+      (trackSelect)="selectedTrackId.set($event.id)"
+      (shuffle)="p.setShuffle(!p.shuffle())"
+    />
+    <div class="space-y-6">
+      <mui-album-grid [albums]="albums" [columns]="2" (albumSelect)="selectedTrackId.set($event.trackIds[0] ?? null)" />
+      <mui-media-card
+        [title]="'Midnight Groove'"
+        [subtitle]="'The Sound Collective'"
+        [meta]="'2026 • Night Sessions • Funk'"
+        [badge]="'NEW'"
+      >
+        <div actions>
+          <button type="button" class="rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
+            Preview
+          </button>
+        </div>
+      </mui-media-card>
+    </div>
+    <mui-release-calendar [releases]="releases" />
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Analytics</h2>
+  <p class="section-desc">Music performance tracking — pure SVG, no chart dependency.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <mui-performance-chart [points]="MOCK_PERFORMANCE" title="Monthly streams (k)" class="md:col-span-2" />
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Search</h2>
+  <p class="section-desc">Find and explore music by metadata or lyrics.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <mui-song-search [catalog]="tracks" [(query)]="searchQuery" [(filter)]="searchFilter" (trackSelect)="onTrackPlay($event)" />
+    <mui-song-lyrics-search [index]="lyricIndex" [(query)]="lyricsQuery" />
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Details</h2>
+  <p class="section-desc">Detailed information views for songs, artists, albums and lyrics.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <mui-song-details [track]="cosmic" (play)="onTrackPlay(cosmic)" />
+    <mui-artist-details [artist]="artists[0]" [tracks]="artistTracks" (trackPlay)="onTrackPlay($event)" />
+    <mui-album-details [album]="album3" [tracks]="album3Tracks" (trackPlay)="onTrackPlay($event)" />
+    <mui-song-lyrics [track]="cosmic" [position]="p.position()" />
+    <mui-crud-ui-showcase entityName="Playlists" [(items)]="crudItems" />
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Chat &amp; Collaboration</h2>
+  <p class="section-desc">Real-time collaboration and AI-powered CRUD interactions.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <mui-chat-interface [(messages)]="chatMessages" [typing]="chatTyping()" (messageSend)="onChatSend($event)" />
+    <div class="space-y-6">
+      <mui-crud-confirmation
+        [operation]="confirmOp()"
+        entityName="Friday Drive"
+        [summary]="'Update Cosmic Harmony: move to position #1 and tag as synthwave.'"
+        [diff]="confirmDiff"
+        [(open)]="confirmOpen"
+        (confirm)="onConfirm()"
+      />
+      <div class="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm">
+        <h3 class="text-sm font-semibold">Presence</h3>
+        <mui-presence-badge [name]="'Ivory James'" [status]="'online'" [showLabel]="true" [count]="2" />
+        <mui-presence-badge [name]="'Mixed By Marco'" [status]="'busy'" [showLabel]="true" />
+        <mui-presence-badge [name]="'Synth Sue'" [status]="'away'" [showLabel]="true" />
+      </div>
+      <div class="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm">
+        <h3 class="text-sm font-semibold">Chat Bubble</h3>
+        <mui-chat-bubble [msg]="chatMessages()[0]" />
+        @if (chatMessages().length > 1) {
+          <mui-chat-bubble [msg]="chatMessages()[1]" />
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Creative Tools &amp; Extras</h2>
+  <p class="section-desc">Artist avatar customization and the stem-mashup workbench.</p>
+
+  <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <mui-pixel-generator [(grid)]="pixelGrid" />
+    <mui-mashup-creator
+      [trackA]="vocalTrack"
+      [trackB]="grooveTrack"
+      [isPlaying]="p.isPlaying()"
+      [position]="p.position()"
+      [(zoom)]="mashupZoom"
+      [(stretch)]="mashupStretch"
+      [(stemAGain)]="mashupStemA"
+      [(stemBGain)]="mashupStemB"
+      (playPause)="p.toggle()"
+      (seek)="p.seek($event)"
+    />
+  </div>
+</section>

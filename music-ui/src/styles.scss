@@ -1,0 +1,131 @@
+@use "tailwindcss" as *;
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+ * MusicUI design tokens — light + dark. Primary accent is a deep violet
+ * (inspired by the library's demo palette: #6200EA / #00C853 / #FF3D00).
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --background: oklch(0.98 0.003 285);
+  --foreground: oklch(0.16 0.02 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.02 285);
+  --muted: oklch(0.955 0.006 285);
+  --muted-foreground: oklch(0.52 0.02 285);
+  --border: oklch(0.91 0.01 285);
+  --input: oklch(0.91 0.01 285);
+  --ring: oklch(0.55 0.24 285);
+  --primary: oklch(0.5 0.24 285);
+  --primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.94 0.04 285);
+  --accent-foreground: oklch(0.3 0.12 285);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.72 0.19 155);
+  --warning: oklch(0.8 0.16 75);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.145 0.01 285);
+  --foreground: oklch(0.97 0.005 285);
+  --card: oklch(0.19 0.014 285);
+  --card-foreground: oklch(0.97 0.005 285);
+  --muted: oklch(0.24 0.015 285);
+  --muted-foreground: oklch(0.68 0.02 285);
+  --border: oklch(0.3 0.02 285);
+  --input: oklch(0.3 0.02 285);
+  --ring: oklch(0.6 0.22 285);
+  --primary: oklch(0.58 0.24 285);
+  --primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.28 0.05 285);
+  --accent-foreground: oklch(0.9 0.04 285);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.75 0.19 155);
+  --warning: oklch(0.82 0.16 75);
+}
+
+/* Map tokens to Tailwind utilities: bg-primary, text-muted-foreground, etc. */
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Styled range input used by player sliders (progress / volume / stems). */
+@layer components {
+  input[type="range"].mui-range {
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background:
+      linear-gradient(var(--primary), var(--primary)) no-repeat var(--muted);
+    background-size: var(--mui-fill, 0%) 100%;
+    cursor: pointer;
+    outline: none;
+  }
+
+  input[type="range"].mui-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--primary);
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 4px oklch(0 0 0 / 0.35);
+  }
+
+  input[type="range"].mui-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--primary);
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 4px oklch(0 0 0 / 0.35);
+  }
+
+  input[type="range"].mui-range.vertical {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 6px;
+    height: 120px;
+  }
+}

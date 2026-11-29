@@ -29,6 +29,11 @@ Element config/design can be updated without rebuilding consumers
 - `web-new/` — shadcn-style UI kit workspace (Angular 22 standalone +
   Tailwind v4). Plain app, NO Module Federation. See
   `features/web-new-ui-kit.md`.
+- `music-ui/`, `audio-ui/`, `vibe/` — clean-room Angular 22 rewrites of
+  external music-UI libraries (MusicUI components, cutoff/audio-ui
+  controls, rit3zh/Vibe app UI), ports 4211/4212/4213. Same scaffold as
+  web-new; plain apps, NO Module Federation. See `features/lib-ports.md`
+  for scope, APIs, and workspace gotchas.
 - `harness/` — this knowledge base.
 
 ## Stack / MF contract (web/)
@@ -64,6 +69,9 @@ Element config/design can be updated without rebuilding consumers
   `dist/gui`, `npm run run:all` = MF dev server.
 - web-new: `cd web-new && npm start` (ng default :4200), `ng build`,
   `ng test` (vitest).
+- music-ui / audio-ui / vibe: `npm start` (ports 4211 / 4212 / 4213),
+  `ng build`. NOTE: each workspace root needs the hidden
+  `.postcssrc.json` for Tailwind v4 utilities (see features/lib-ports.md).
 
 ## Env (web/.env — git-ignored, required)
 

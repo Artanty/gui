@@ -1,0 +1,23 @@
+<div class="flex min-h-dvh items-stretch justify-center bg-black md:items-center md:p-6">
+  <div
+    class="relative flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-background md:h-[min(92dvh,900px)] md:rounded-[2.2rem] md:border md:border-white/10 md:shadow-[0_0_60px_rgba(0,0,0,0.8)]"
+  >
+    <!-- Screen area -->
+    <div class="relative min-h-0 flex-1 overflow-y-auto md:overscroll-contain">
+      <router-outlet />
+    </div>
+
+    <!-- Mini player + tab bar (tab routes only) -->
+    @if (chromeVisible()) {
+      <div class="absolute inset-x-0 bottom-0 z-20">
+        <vb-mini-player />
+        <vb-bottom-nav />
+      </div>
+    }
+
+    <!-- Now playing overlay -->
+    @if (p.sheetOpen()) {
+      <vb-player-sheet />
+    }
+  </div>
+</div>

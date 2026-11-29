@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+/* Tab screens own their bottom padding; the shorts screen is edge-to-edge. */
+vb-shorts {
+  display: block;
+  height: 100%;
+}

@@ -1,0 +1,160 @@
+<section>
+  <h2 class="section-title">Vector controls</h2>
+  <p class="section-desc">
+    SVG-drawn, themeable. Drag vertically, scroll the wheel, or focus and use
+    arrow keys / Home / End; double-click resets to the default.
+  </p>
+
+  <div class="flex flex-wrap items-start gap-8">
+    <div class="flex flex-wrap items-start gap-8 rounded-xl border bg-card p-6">
+      <aui-knob
+        [parameter]="FREQ_PARAM"
+        [(value)]="freq"
+        [valueAsLabel]="'interactive'"
+        [valueFormatter]="frequencyFormatter"
+        [size]="'large'"
+        label="Cutoff"
+      />
+      <aui-knob
+        [parameter]="GAIN_PARAM"
+        [(value)]="gain"
+        [valueAsLabel]="'interactive'"
+        [valueFormatter]="decibel"
+        [bipolar]="true"
+      />
+      <aui-knob [(value)]="mix" label="Mix" [variant]="'plainCap'" [size]="'small'" />
+      <aui-knob [(value)]="level" [variant]="'simplest'" [size]="'small'" label="Drive" />
+      <aui-knob [(value)]="mix" [variant]="'iconCap'" label="Ping">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round" />
+        </svg>
+      </aui-knob>
+    </div>
+
+    <div class="flex flex-wrap items-start gap-8 rounded-xl border bg-card p-6">
+      <aui-slider
+        [(value)]="mix"
+        label="Width"
+        [orientation]="'vertical'"
+        [parameter]="{ paramId: 'width', label: 'Width', min: 0, max: 100, unit: '%', defaultValue: 50 }"
+        [valueAsLabel]="'interactive'"
+      />
+      <aui-slider
+        [(value)]="level"
+        label="Level"
+        [orientation]="'vertical'"
+        [variant]="'trackfull'"
+        [size]="'large'"
+      />
+      <div class="flex flex-col gap-4">
+        <aui-slider
+          [(value)]="mix"
+          label="Horizontal"
+          [orientation]="'horizontal'"
+          [variant]="'abstract'"
+          [size]="'large'"
+        />
+        <aui-slider
+          [(value)]="level"
+          label="Trackless"
+          [orientation]="'horizontal'"
+          [variant]="'trackless'"
+        />
+        <aui-slider
+          [(value)]="level"
+          label="Stripless"
+          [orientation]="'horizontal'"
+          [variant]="'stripless'"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-start gap-8 rounded-xl border bg-card p-6">
+      <aui-button [(value)]="outputOn" [latch]="true" label="PWR" />
+      <aui-button [(value)]="momentary" [latch]="false" [roundness]="1" label="" />
+      <aui-cycle-button
+        [(value)]="mode"
+        [options]="modeOptions"
+        [label]="'Mode'"
+        [openness]="120"
+      />
+      <aui-keys
+        [nbKeys]="25"
+        [startKey]="'C'"
+        [startOctave]="4"
+        [(notesOn)]="heldNotes"
+        (noteChange)="onNote($event)"
+      />
+      <div class="w-full text-xs text-muted-foreground">
+        Last key event: {{ lastNote() ?? '—' }} · held notes: {{ heldNotes().length }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Raster (image) controls</h2>
+  <p class="section-desc">
+    Driven entirely by artwork — film-strip sprites (WebKnobMan-style) and
+    single rotating images. The sprites here are generated at runtime for
+    demo purposes; pass your own <code>imageHref</code>.
+  </p>
+
+  <div class="flex flex-wrap items-start gap-8 rounded-xl border bg-card p-6">
+    <aui-filmstrip-continuous
+      [(value)]="stripValue"
+      [frameWidth]="64"
+      [frameHeight]="64"
+      [frameCount]="11"
+      [imageHref]="stripHref"
+      label="Tone"
+      [size]="'large'"
+    />
+    <aui-filmstrip-discrete
+      [(value)]="stepValue"
+      [frameWidth]="64"
+      [frameHeight]="64"
+      [imageHref]="discreteHref"
+      [options]="waveOptions"
+      label="Wave"
+    />
+    <aui-filmstrip-boolean
+      [(value)]="bypass"
+      [frameWidth]="64"
+      [frameHeight]="64"
+      [imageHref]="booleanHref"
+      [latch]="true"
+      label="Bypass"
+    />
+    <aui-image-knob [(value)]="imgKnob" [imageHref]="knobHref" [openness]="270" label="Image knob" [size]="'large'" />
+    <aui-image-rotary-switch
+      [(value)]="stepValue"
+      [imageHref]="switchHref"
+      [options]="modeOptions"
+      [openness]="120"
+      label="Rotary switch"
+    />
+    <aui-image-switch
+      [(value)]="switchOn"
+      [imageHrefFalse]="offHref"
+      [imageHrefTrue]="onHref"
+      label="Image switch"
+    />
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Sizes &amp; theming</h2>
+  <p class="section-desc">
+    Five size steps driven by <code>--aui-unit</code> + multipliers; colors
+    follow <code>--aui-primary-color</code> (use the header swatches) and the
+    <code>.dark</code> class flips nearblack/nearwhite defaults.
+  </p>
+
+  <div class="flex flex-wrap items-end gap-8 rounded-xl border bg-card p-6">
+    @for (s of sizes; track s) {
+      <aui-knob [(value)]="level" [size]="s" [label]="s" />
+    }
+  </div>
+</section>

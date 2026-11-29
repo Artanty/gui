@@ -35,6 +35,9 @@ shrunk.
   ElementsMap, consumers.
 - `web-new-ui-kit.md` — web-new shadcn-style kit: primitives, theme
   service, relation to web/.
+- `lib-ports.md` — music-ui (:4211) / audio-ui (:4212) / vibe (:4213)
+  clean-room Angular rewrites + workspace gotchas (Tailwind .postcssrc,
+  viewChild ElementRef, svg-namespace hosts).
 
 ## incidents/
 - `26-07-14_rxjs-dual-type.md`

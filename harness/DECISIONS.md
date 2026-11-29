@@ -4,6 +4,57 @@
      session, newest first). Layered knowledge lives in harness/core/,
      harness/features/, harness/incidents/ — see harness/INDEX.md. -->
 
+## Three Angular lib rewrites: music-ui / audio-ui / vibe (2026-11-29)
+
+User: "1) git pull 2) rewrite https://ui.musiclabelos.com for angular in
+new subfolder 3) rewrite github.com/cutoff/audio-ui for angular 4)
+rewrite github.com/rit3zh/Vibe for angular".
+
+### Result (all build clean + visually verified in browser)
+- `music-ui/` (:4211) — clean-room Angular 22 port of **MusicUI**
+  (React/Tailwind/Radix site; repo has NO LICENSE → zero upstream code
+  copied): 27 standalone components across playback / visualization /
+  collections / analytics / search / details / chat / creative (+ Stem
+  Player, Mashup Creator from the showcase), controlled-component API
+  (state in via inputs, intents out via outputs), `PlayerService`
+  simulated playback engine, deterministic gradient covers (no binary
+  assets).
+- `audio-ui/` (:4212) — clean-room rewrite of **@cutoff/audio-ui**
+  documented behavior only (upstream GPL-3.0 dual-licensed): parameter
+  model (continuous/discrete/boolean defs, lin/log/exp scales, midi
+  quantization), drag/wheel/keyboard interaction controller (pointer
+  capture), SVG primitives (ValueRing/ValueStrip/LinearCursor/TickRing/
+  FilmstripImage…), Knob (4 variants)/Slider (h/v, 4 variants)/Button
+  (latch+momentary)/CycleButton/Keys (glissando) + Filmstrip &
+  Image controls, `--aui-*` CSS-var theming. Verified live: wheel over
+  Cutoff knob 440 Hz → 13.9 kHz (log scale); cycle button S → SC.
+- `vibe/` (:4213) — clean-room rebuild of **rit3zh/Vibe** (React Native
+  + Expo music-app UI, no LICENSE; no code/Spotify-Circular
+  fonts/images copied — CSS-gradient covers instead): phone-frame shell
+  (430px column, full-bleed mobile), tab bar with blur, Home/Search/
+  Library/Album/Artist/Playlist/Shorts/Settings, FloatingPlayer +
+  full-screen now-playing sheet, mock 250ms playback ticker.
+- All three share the web-new scaffold (Angular 22 standalone zoneless +
+  Tailwind v4 + `@angular/build`). Details: `features/lib-ports.md`.
+
+### Gotchas discovered & fixed (see features/lib-ports.md)
+- Tailwind v4 needs the hidden `.postcssrc.json` — web-new has it, new
+  workspaces must copy it (symptom: built CSS has theme layer but NO
+  utilities).
+- Angular 22 `viewChild()` returns **ElementRef** — `.nativeElement`
+  needed; a throw inside `afterNextRender` aborts the whole render pass
+  silently (partials everywhere downstream).
+- Angular component hosts inside an `<svg>` subtree land in the SVG
+  namespace and their content doesn't render → inline `svg:g`/`svg:image`
+  markup instead (audio-ui rotary/radial images).
+- `router.url` is not reactive for zoneless CD — subscribe to
+  `NavigationEnd` (vibe app.ts).
+- http-server has no SPA fallback (deep links 404) — fine for root smoke
+  tests, use `npm start` for route testing.
+
+### State
+Uncommitted. Preview: `npx http-server dist/<name>/browser -p <port>`.
+
 ## Fix Randomize no-op + commit layout changes (2026-11-28)
 
 User: "1. commit changes. 2. i click on 'randomize' and nothing happens".

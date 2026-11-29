@@ -1,0 +1,114 @@
+@use "tailwindcss" as *;
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+ * AudioUI (Angular port) theming — the CSS custom-property system.
+ * Sizing is driven by --aui-unit and per-size multipliers; colors resolve
+ * through --aui-primary-color with a light/dark default pair.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  --aui-unit: 48px;
+
+  /* Size multipliers per named size. */
+  --aui-mult-xsmall: 1;
+  --aui-mult-small: 1.25;
+  --aui-mult-normal: 1.5;
+  --aui-mult-large: 2;
+  --aui-mult-xlarge: 2.5;
+
+  /* Color system. */
+  --aui-nearblack: hsl(0 0% 10%);
+  --aui-nearwhite: hsl(0 0% 96%);
+  --aui-theme-default: var(--aui-nearblack);
+  --aui-adaptive-default-color: var(--aui-theme-default);
+  --aui-primary-color: var(--aui-adaptive-default-color);
+  --aui-text-color: var(--aui-nearblack);
+  --aui-theme-blue: hsl(204 88% 52%);
+  --aui-theme-orange: hsl(29 100% 48%);
+  --aui-theme-pink: hsl(332 92% 52%);
+  --aui-theme-green: hsl(160 95% 44%);
+  --aui-theme-purple: hsl(252 96% 54%);
+  --aui-theme-yellow: hsl(50 100% 50%);
+
+  /* Derived tints (kept static — color-mix of currentColor is not possible
+     in a custom property, so components use opacity for tints instead). */
+
+  /* Shape. */
+  --aui-roundness-base: 0.3;
+  --aui-linecap: round;
+
+  /* Interaction. */
+  --aui-highlight-filter: brightness(1.15) contrast(1.05);
+  --aui-highlight-transition: 50ms;
+}
+
+.dark {
+  --aui-theme-default: var(--aui-nearwhite);
+  --aui-text-color: var(--aui-nearwhite);
+}
+
+/* Size helper classes (bound by every control's host). */
+.aui-size-xsmall { --aui-mult: var(--aui-mult-xsmall); }
+.aui-size-small  { --aui-mult: var(--aui-mult-small); }
+.aui-size-normal { --aui-mult: var(--aui-mult-normal); }
+.aui-size-large  { --aui-mult: var(--aui-mult-large); }
+.aui-size-xlarge { --aui-mult: var(--aui-mult-xlarge); }
+
+/* ------------------------------- app chrome ------------------------------ */
+
+:root {
+  --background: oklch(0.97 0.004 260);
+  --foreground: oklch(0.16 0.02 260);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.945 0.008 260);
+  --muted-foreground: oklch(0.5 0.02 260);
+  --border: oklch(0.9 0.01 260);
+  --ring: oklch(0.55 0.2 204);
+  --primary: oklch(0.55 0.2 204);
+  --primary-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --background: oklch(0.15 0.01 260);
+  --foreground: oklch(0.96 0.006 260);
+  --card: oklch(0.19 0.014 260);
+  --muted: oklch(0.24 0.015 260);
+  --muted-foreground: oklch(0.68 0.02 260);
+  --border: oklch(0.3 0.02 260);
+  --ring: oklch(0.6 0.2 204);
+  --primary: oklch(0.62 0.2 204);
+  --primary-foreground: oklch(0.1 0 0);
+}
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* AudioUI controls disable text selection while interacting. */
+  .aui-control {
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+}
